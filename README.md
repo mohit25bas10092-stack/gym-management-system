@@ -74,4 +74,4 @@ Menu-driven programs
 Handling user input
 Simple data management using IDs
 
-It is a beginner-friendly project and can be improved further by adding file storage, data editing, deleting records, or a graphical interface.# gym-management-system
+It is a beginner-friendly project and can be improved further by adding file storage, data editing, deleting records, or a graphical interface.
