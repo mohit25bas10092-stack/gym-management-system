@@ -1,0 +1,177 @@
+print("-"*30)
+print("=== Hospital System ===")   
+print("-"*30)
+
+# storing data here for now
+patients = []
+doctors = []
+appointments = []
+
+
+def show_menu():
+    print("\n--- Menu ---")
+    print("1. New Patient")
+    print("2. Doctor")
+    print("3. Appointment")
+    print("4. List of Patients")
+    print("5. List of Doctors")
+    print("6. List of appointments")
+    print("7. Exit")
+
+
+def New_patient():
+    print("\n-- new patient --")
+
+    # Patient information
+    name = input("Name: ")
+    age = input("Age: ")
+    disease = input("Problem: ")
+
+    # Creating an ID 
+    if patients:
+        pid = patients[-1]['id'] + 1
+    else:
+        pid = 1
+    
+    p = {
+        'id': pid,
+        'name': name,
+        'age': age,
+        'disease': disease
+    }
+
+    patients.append(p)
+    print("Patient added, ID =", pid)
+
+
+def Doctor():
+    print("\n-- Add Doctor --")
+    n = input("Doctor name: ")
+    sp = input("Specialty: ")
+
+    # Creating an ID for doctors
+    if doctors:
+        did = doctors[-1]['id'] + 1
+    else:
+        did = 1
+
+    doc = {
+        'id': did,
+        'name': n,
+        'specialty': sp
+    }
+
+    doctors.append(doc)
+    print("Doctor saved with ID:", did)
+
+
+def Appointment():
+    print("\n-- Appointment --")
+    if len(patients) == 0:
+        print("No patients, add one first.")
+        return
+    if not doctors:
+        print("Add doctor first...")
+        return
+
+    print("\nPatients:")
+    for p in patients:
+        print(p['id'], "-", p['name'])
+
+    try:
+        p_id = int(input("Patient ID: "))
+    except:
+        print("invalid")
+        return
+
+    print("\nDoctors:")
+    for d in doctors:
+        print(d['id'], "-", d['name'], "/", d['specialty'])
+
+    try:
+        d_id = int(input("Doctor ID: "))
+    except:
+        print("invalid")
+        return
+
+    dt = input("Date (dd/mm/yy): ")
+
+    app = {
+        'patient_id': p_id,
+        'doctor_id': d_id,
+        'date': dt
+    }
+
+    appointments.append(app)
+    print("Appointment done!")
+
+
+def view_patients():
+    print("\n-- Patients List --")
+    if len(patients) == 0:
+        print("No patients added")
+        return
+
+    for p in patients:
+        print(f"ID:{p['id']} | {p['name']} | {p['age']} yrs | {p['disease']}")
+
+
+def view_doctors():
+    print("\n-- Doctors --")
+    if not doctors:
+        print("none found")
+        return
+
+    for d in doctors:
+        print("ID:", d['id'], "|", d['name'], "-", d['specialty'])
+
+
+def view_appointments():
+    print("\n-- Appointments --")
+    if len(appointments) == 0:
+        print("nothing here yet")
+        return
+
+    for a in appointments:
+        pnm = "??"
+        dnm = "??"
+
+        for p in patients:
+            if p['id'] == a['patient_id']:
+                pnm = p['name']
+                break
+
+        for d in doctors:
+            if d['id'] == a['doctor_id']:
+                dnm = d['name']
+                break
+
+        print(f"{pnm} with Dr.{dnm} on {a['date']}")
+
+
+# main menu loop
+while True:
+    show_menu()
+    try:
+        ch = int(input("choice: "))
+    except:
+        print("Enter number")
+        continue
+
+    if ch == 1:
+        New_patient()
+    elif ch == 2:
+        Doctor()
+    elif ch == 3:
+        Appointment()
+    elif ch == 4:
+        view_patients()
+    elif ch == 5:
+        view_doctors()
+    elif ch == 6:
+        view_appointments()
+    elif ch == 7:
+        print("bye")
+        break
+    else:
+        print("wrong option")
